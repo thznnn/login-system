@@ -18,12 +18,6 @@ public class UsuarioService{
                 repository.save(usuario);
         }
 
-        public Usuario buscarUsuarioPorEmail(String email){
-                return repository.findByEmail(email).orElseThrow(
-                        () -> new RuntimeException("Email nao encontrado.")
-                );
-        }
-
         public Usuario buscarUsuarioPorId(Integer id){
                 return repository.findById(id).orElseThrow(
                         () -> new RuntimeException("Id nao encontrado.")
@@ -33,6 +27,12 @@ public class UsuarioService{
         public Usuario buscarUsuarioPorTelefone(String telefone){
                 return repository.findByTelefone(telefone).orElseThrow(
                         () -> new RuntimeException("Telefone nao encontrado.")
+                );
+        }
+
+        public Usuario buscarUsuarioPorEmail(String email){
+                return repository.findByEmail(email).orElseThrow(
+                        () -> new RuntimeException("Email nao encontrado.")
                 );
         }
 
